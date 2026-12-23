@@ -6,6 +6,14 @@ export const NameNotBlank = [
   },
 ];
 
+/** Validate that an "email" field cannot be blank */
+export const EmailNotBlank = [
+  (value: string) => {
+    if (value) return true;
+    return "Please fill in your contact email";
+  },
+];
+
 /** Validate that a "subject" field cannot be blank */
 export const SubjectNotBlank = [
   (value: string) => {

@@ -16,6 +16,7 @@ export async function getRandomChallenge(): Promise<Challenge> {
 
 export class ContactForm {
   public name: string;
+  public email: string;
   public subject: string;
   public message: string;
   public challengeKey: string;
@@ -23,6 +24,7 @@ export class ContactForm {
 
   public constructor() {
     this.name = "";
+    this.email = "";
     this.subject = "";
     this.message = "";
     this.challengeKey = "";

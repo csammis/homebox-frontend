@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, ref, shallowRef } from 'vue';
 import { ContactForm, getRandomChallenge, postContact } from '../models/service/contact';
 import { useHead } from '@unhead/vue';
-import { NameNotBlank, SubjectNotBlank } from '../utilities/formrules';
+import { NameNotBlank, SubjectNotBlank, EmailNotBlank } from '../utilities/formrules';
 import { useDisplay } from 'vuetify';
 
 const modelValue = ref(new ContactForm) // defineModel<ContactForm>({default: () => new ContactForm()});
@@ -70,6 +70,12 @@ const cols = computed(() => {
     <v-col :cols="cols[0]">
       <v-text-field density="comfortable" label="Name"
                     :rules="NameNotBlank" v-model="modelValue.name"></v-text-field>
+    </v-col>
+  </v-row>
+  <v-row density="comfortable">
+    <v-col :cols="cols[0]">
+      <v-text-field density="comfortable" label="Contact email"
+                    :rules="EmailNotBlank" v-model="modelValue.email"></v-text-field>
     </v-col>
   </v-row>
   <v-row>

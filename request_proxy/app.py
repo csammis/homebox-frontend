@@ -102,6 +102,7 @@ def getRandomChallenge():
 @dataclass
 class ContactForm:
     name: str
+    email: str
     subject: str
     message: str
 
@@ -113,6 +114,7 @@ def sendContactForm():
     if len(challenge) > 0:
         if challenge[0].value == int(str(contactForm.get('challengeResponse'))):
             data: ContactForm = ContactForm(str(contactForm.get('name')),
+                                            str(contactForm.get('email')),
                                             str(contactForm.get('subject')),
                                             str(contactForm.get('message')))
 
@@ -122,7 +124,8 @@ def sendContactForm():
                 "to": [CONTACT_EMAIL_TO],
                 "sender": CONTACT_EMAIL_FROM,
                 "subject": CONTACT_EMAIL_SUBJECT,
-                "html_body": f"<p>Name: {data.name}<br/>Subject: {data.subject}<br/>Message: {data.message}"
+                "html_body": f"<p>Name: {data.name}<br/>Contact email: {data.email}<br />" +
+                                f"Subject: {data.subject}<br/>Message: {data.message}"
             }
             headers = {
                 "accept": "application/json",
